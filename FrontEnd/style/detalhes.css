@@ -1,0 +1,139 @@
+.detalhes {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 32px 80px 32px;
+}
+
+.voltar {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--cor-principal);
+  text-decoration: none;
+}
+
+.voltar:hover {
+  text-decoration: underline;
+}
+
+.detalhes-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detalhes h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  color: var(--cor-principal);
+}
+
+.detalhes .subtitulo {
+  margin: 4px 0 24px 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 32px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.info-grid dt {
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+  margin-bottom: 2px;
+}
+
+.info-grid dd {
+  font-weight: bold;
+}
+
+.bloco {
+  margin-bottom: 32px;
+}
+
+.bloco h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  color: var(--cor-principal);
+  margin-bottom: 12px;
+}
+
+.historico {
+  list-style: none;
+}
+
+.historico li {
+  padding: 8px 0 8px 16px;
+  margin-bottom: 8px;
+  border-left: 3px solid var(--cor-borda);
+}
+
+.historico .hist-data {
+  display: block;
+  font-size: 14px;
+  color: var(--cor-texto-suave);
+}
+
+.nao-encontrado {
+  color: var(--cor-texto-suave);
+}
+
+.acoes {
+  padding: 20px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.acoes .botoes {
+  margin-top: 8px;
+}
+
+.acoes .botoes-topo {
+  margin: 0 0 24px 0;
+}
+
+.dica {
+  color: var(--cor-texto-suave);
+  margin-bottom: 16px;
+}
+
+.linha-acao {
+  display: flex;
+  gap: 12px;
+}
+
+.linha-acao select {
+  flex: 1;
+}
+
+.acoes .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.acoes select:disabled,
+.acoes textarea:disabled {
+  background-color: var(--cor-fundo);
+}
+
+@media (max-width: 600px) {
+  .detalhes {
+    padding: 28px 20px 56px 20px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .linha-acao {
+    flex-direction: column;
+  }
+}

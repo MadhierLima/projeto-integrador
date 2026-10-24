@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style/style.css">
+    <script src="./script/detalhes-chamado.js" defer></script>
+    <title>Detalhes do chamado | Chamados de TI</title>
+</head>
+<body>
+    <header>
+        <a href="dashboard-funcionario.html" class="logo">Chamados de TI</a>
+        <nav aria-label="Navegação principal">
+            <a href="login.html">Sair</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="detalhes">
+            <a href="dashboard-funcionario.html" class="voltar">Voltar para meus chamados</a>
+
+            <div id="conteudo">
+                <div class="detalhes-topo">
+                    <h1 id="titulo"></h1>
+                    <span id="status" class="badge"></span>
+                </div>
+                <p class="subtitulo">Chamado #<span id="numero"></span></p>
+
+                <dl class="info-grid">
+                    <div>
+                        <dt>Categoria</dt>
+                        <dd id="categoria"></dd>
+                    </div>
+                    <div>
+                        <dt>Prioridade</dt>
+                        <dd id="prioridade"></dd>
+                    </div>
+                    <div>
+                        <dt>Aberto por</dt>
+                        <dd id="solicitante"></dd>
+                    </div>
+                    <div>
+                        <dt>Data de abertura</dt>
+                        <dd id="data"></dd>
+                    </div>
+                    <div>
+                        <dt>Técnico responsável</dt>
+                        <dd id="tecnico"></dd>
+                    </div>
+                </dl>
+
+                <div class="bloco">
+                    <h2>Descrição</h2>
+                    <p id="descricao"></p>
+                </div>
+
+                <div class="bloco acoes" id="acoes" hidden>
+                    <h2>Atendimento</h2>
+                    <p class="dica" id="dicaAcao"></p>
+                    <p class="mensagem" id="mensagemAcao"></p>
+
+                    <div class="botoes botoes-topo">
+                        <button type="button" class="btn" id="btnAssumir">Assumir chamado</button>
+                        <button type="button" class="btn btn-secundario" id="btnResolver">Marcar como resolvido</button>
+                    </div>
+
+                    <div class="campo">
+                        <label for="novoStatus">Alterar status</label>
+                        <div class="linha-acao">
+                            <select id="novoStatus">
+                                <option value="aberto">Novo</option>
+                                <option value="analise">Em análise</option>
+                                <option value="atendimento">Em atendimento</option>
+                                <option value="encerrado">Resolvido</option>
+                            </select>
+                            <button type="button" class="btn" id="btnStatus">Salvar status</button>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="observacao">Adicionar observação</label>
+                        <textarea id="observacao" placeholder="Ex.: Fonte de energia em teste."></textarea>
+                        <span class="erro" id="erro-observacao"></span>
+                        <div class="botoes">
+                            <button type="button" class="btn" id="btnObservacao">Adicionar ao histórico</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bloco">
+                    <h2>Histórico</h2>
+                    <ul class="historico" id="historico"></ul>
+                </div>
+            </div>
+
+            <p class="nao-encontrado" id="naoEncontrado"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Integrador - ADS</p>
+    </footer>
+</body>
+</html>

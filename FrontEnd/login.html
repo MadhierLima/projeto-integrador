@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style/style.css">
+    <script src="./script/login.js" defer></script>
+    <title>Entrar | Chamados de TI</title>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Chamados de TI</a>
+        <nav aria-label="Navegação principal">
+            <a href="index.html">Início</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="login">
+            <h1>Entrar</h1>
+            <p class="subtitulo">Use seu e-mail ou usuário para acessar o sistema.</p>
+
+            <form id="formLogin" novalidate>
+                <div class="campo">
+                    <label for="usuario">E-mail ou usuário</label>
+                    <input type="text" name="usuario" id="usuario" placeholder="nome@empresa.com">
+                    <span class="erro" id="erro-usuario"></span>
+                </div>
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" name="senha" id="senha" placeholder="Digite sua senha">
+                    <span class="erro" id="erro-senha"></span>
+                </div>
+
+                <p class="mensagem" id="mensagem"></p>
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Integrador - ADS</p>
+    </footer>
+</body>
+</html>

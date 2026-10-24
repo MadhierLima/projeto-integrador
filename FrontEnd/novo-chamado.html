@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style/style.css">
+    <script src="./script/novo-chamado.js" defer></script>
+    <title>Novo chamado | Chamados de TI</title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">Chamado de TI</a>
+        <nav aria-label="Navegação principal">
+            <a href="dashboard-funcionario.html">Meus chamados</a>
+            <a href="login.html">Sair</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="formulario">
+            <h1>Abrir novo chamado</h1>
+            <p class="subtitulo">Descreva o problema com o máximo de detalhes que puder.</p>
+
+            <form id="formChamado" novalidate>
+                <div class="campo">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="Ex.: Computador não liga">
+                    <span class="erro" id="erro-titulo"></span>
+                </div>
+                <div class="campo">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria">
+                        <option value="">Selecione uma categoria</option>
+                        <option value="hardware">Hardware</option>
+                        <option value="software">Software</option>
+                        <option value="rede">Rede</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                    <span class="erro" id="erro-categoria"></span>
+                </div>
+                <div class="campo">
+                    <label for="prioridade">Prioridade</label>
+                    <select id="prioridade" name="prioridade">
+                        <option value="">Selecione a prioridade</option>
+                        <option value="baixa">Baixa</option>
+                        <option value="media">Média</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                    <span class="erro" id="erro-prioridade"></span>
+                </div>
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao"
+                        placeholder="Ex.: O computador não liga ao pressionar o botão de energia."></textarea>
+                    <span class="erro" id="erro-descricao"></span>
+                </div>
+
+                <p class="mensagem" id="mensagem"></p>
+
+                <div class="botoes">
+                    <button type="submit" class="btn">Abrir chamado</button>
+                    <a href="./dashboard-funcionario.html" class="btn btn-secundario">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Integrador - ADS</p>
+    </footer>
+</body>
+
+</html>

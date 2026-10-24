@@ -1,0 +1,43 @@
+.form-usuario {
+  max-width: 600px;
+  margin: 32px 0;
+  padding: 24px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+}
+
+.form-usuario h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  color: var(--cor-principal);
+  margin-bottom: 20px;
+}
+
+.ajuda {
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.badge-ativo {
+  color: var(--status-encerrado);
+  background-color: var(--status-encerrado-fundo);
+}
+
+.badge-inativo {
+  color: var(--cor-texto-suave);
+  background-color: var(--cor-borda);
+}
+
+.acoes-tabela {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .form-usuario {
+    padding: 20px;
+  }
+}

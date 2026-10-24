@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style/style.css">
+  <script src="./script/dashboard-admin.js" defer></script>
+  <title>Visão geral | Chamados de TI</title>
+</head>
+<body>
+  <header>
+    <a href="dashboard-admin.html" class="logo">Chamados de TI</a>
+    <nav aria-label="Navegação principal">
+      <a href="usuarios.html">Usuários</a>
+      <a href="login.html">Sair</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="painel">
+      <h1>Visão geral</h1>
+      <p class="subtitulo">Acompanhe o total de chamados do sistema e a situação de cada um.</p>
+      
+      <div class="totais">
+        <article class="total-card">
+          <p class="total-rotulo">Total de chamados</p>
+          <p class="total-numero" id="tot-todos">0</p>
+        </article>
+        <article class="total-card total-aberto">
+          <p class="total-rotulo">Novos</p>
+          <p class="total-numero" id="tot-aberto">0</p>
+        </article>
+        <article class="total-card total-analise">
+          <p class="total-rotulo">Em análise</p>
+          <p class="total-numero" id="tot-analise">0</p>
+        </article>
+        <article class="total-card total-atendimento">
+          <p class="total-rotulo">Em atendimento</p>
+          <p class="total-numero" id="tot-atendimento">0</p>
+        </article>
+        <article class="total-card total-encerrado">
+          <p class="total-rotulo">Resolvidos</p>
+          <p class="total-numero" id="tot-encerrado">0</p>
+        </article>
+      </div>
+
+      <div class="grade-duas">
+        <div class="caixa">
+          <h2>Chamados por categoria</h2>
+          <div class="tabela-area">
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoria</th>
+                  <th class="col-numero">Chamados</th>
+                </tr>
+              </thead>
+              <tbody id="listaCategorias"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="caixa">
+          <h2>Chamados por prioridade</h2>
+          <div class="tabela-area">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prioridade</th>
+                  <th class="col-numero">Chamados</th>
+                </tr>
+              </thead>
+              <tbody id="listaPrioridades"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto Integrador - ADS</p>
+  </footer>
+</body>
+</html>

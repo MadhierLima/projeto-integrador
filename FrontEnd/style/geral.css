@@ -1,0 +1,185 @@
+:root {
+    --cor-principal: #0f2a3a;
+    --cor-principal-hover: #1b4157;
+    --cor-destaque: #f2a33a;
+    --cor-fundo: #f3f6f8;
+    --cor-superficie: #ffffff;
+    --cor-texto: #17222b;
+    --cor-texto-suave: #5b6b77;
+    --cor-borda: #d3dce2;
+    --fonte-titulo: "Bricolage Grotesque", Arial, sans-serif;
+    --fonte-texto: "DM Sans", Arial, sans-serif;
+    --cor-erro: #b3261e;
+    --cor-sucesso: #1f7a4d;
+    --status-aberto: #2563a8;
+    --status-aberto-fundo: #dbe8f7;
+    --status-atendimento: #8a5200;
+    --status-atendimento-fundo:#fde7c8;
+    --status-encerrado: #1f7a4d;
+    --status-encerrado-fundo: #d9f0e3;
+    --status-analise: #5b3fa0;
+    --status-analise-fundo: #e6e0f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-texto);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+a:focus {
+    outline: 3px solid var(--cor-destaque);
+}
+
+header {
+    background-color: var(--cor-principal);
+    display: flex;
+    padding: 16px 32px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    border: 1px solid white;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background-color: white;
+    color: var(--cor-principal);
+}
+
+nav  a + a {
+  margin-left: 8px;
+}
+
+main {
+    min-height: 70vh;
+}
+
+footer {
+    padding: 24px 32px;
+    border-top: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    font-size: 14px;
+}
+
+.logo {
+    font-family: var(--fonte-titulo);
+    font-size: 22px;
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 32px 60px 32px;
+}
+
+.hero h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 48px;
+    line-height: 1.2;
+    color: var(--cor-principal);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--cor-texto-suave);
+    max-width: 600px;
+    margin-bottom: 32px;
+}
+
+.subtitulo {
+    color: var(--cor-texto-suave);
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--cor-principal);
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background-color: var(--cor-principal-hover);
+}
+
+.como-funciona {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 80px 32px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.como-funciona h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.6rem;
+    color: var(--cor-principal);
+    margin-bottom: 20px;
+}
+
+.como-funciona ol {
+    padding-left: 24px;
+}
+
+.como-funciona li {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+button.btn {
+    border: none;
+    cursor: pointer;
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--cor-principal);
+    border: 1px solid var(--cor-principal);
+    text-align: center;
+}
+
+.btn-secundario:hover {
+    background-color: var(--cor-borda);
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 14px 20px;
+    }
+
+    main {
+        min-height: auto;
+    }
+
+    .hero {
+        padding: 48px 20px 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .como-funciona{
+        padding: 32px 20px 56px 20px;       
+    }
+}

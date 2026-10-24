@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style/style.css">
+    <script src="./script/dashboard-funcionario.js" defer></script>
+    <title>Meus chamados | Chamados de TI</title>
+</head>
+
+<body>
+    <header>
+        <a href="./dashboard-funcionario.html" class="logo">Chamados de TI</a>
+        <nav aria-label="Navegação principal">
+            <a href="./login.html">Sair</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="painel">
+            <div class="painel-topo">
+                <div>
+                    <h1>Meus chamados</h1>
+                    <p class="subtitulo">Acompanhe os chamados que você abriu.</p>
+                </div>
+                <a href="./novo-chamado.html" class="btn">Abrir novo chamado</a>
+            </div>
+            <div class="resumo">
+                <button type="button" class="filtro ativo" data-filtro="todos">
+                    <span class="numero" id="num-todos">0</span> Todos
+                </button>
+                <button type="button" class="filtro" data-filtro="aberto">
+                    <span class="numero" id="num-aberto">0</span> Abertos
+                </button>
+                <button type="button" class="filtro" data-filtro="analise">
+                    <span class="numero" id="num-analise">0</span> Em análise
+                </button>
+                <button type="button" class="filtro" data-filtro="atendimento">
+                    <span class="numero" id="num-atendimento">0</span> Em atendimento
+                </button>
+                <button type="button" class="filtro" data-filtro="encerrado">
+                    <span class="numero" id="num-encerrado">0</span> Encerrados
+                </button>
+            </div>
+            <div class="tabela-area">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Chamado</th>
+                            <th>Categoria</th>
+                            <th>Prioridade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaChamados"></tbody>
+                </table>
+                <p class="vazio" id="vazio"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Integrador - ADS</p>
+    </footer>
+</body>
+
+</html>

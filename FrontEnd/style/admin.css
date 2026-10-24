@@ -1,0 +1,58 @@
+.totais {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 32px 0;
+}
+
+.total-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid var(--cor-principal);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.total-aberto { border-left-color: var(--status-aberto); }
+.total-analise { border-left-color: var(--status-analise); }
+.total-atendimento { border-left-color: var(--status-atendimento); }
+.total-encerrado { border-left-color: var(--status-encerrado); }
+
+.total-rotulo {
+    font-size: 14px;
+    color: var(--cor-texto-suave);
+}
+
+.total-numero {
+    font-family: var(--fonte-titulo);
+    font-size: 36px;
+    color: var(--cor-principal);
+}
+
+.grade-duas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.caixa h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 20px;
+    color: var(--cor-principal);
+    margin-bottom: 12px;
+}
+
+.col-numero {
+    text-align: right;
+    width: 110px;
+}
+
+@media (max-width: 900px) {
+    .totais {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grade-duas {
+        grid-template-columns: 1fr;
+    }
+}

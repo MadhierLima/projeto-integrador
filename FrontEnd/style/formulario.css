@@ -1,0 +1,87 @@
+.formulario {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 48px 32px 80px 32px;
+}
+
+.formulario h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 32px;
+    color: var(--cor-principal);
+    margin-bottom: 8px;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid var(--cor-destaque);
+    border-color: var(--cor-principal);
+}
+
+.campo-invalido {
+    border-color: var(--cor-erro);
+}
+
+.erro {
+    display: block;
+    color: var(--cor-erro);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.mensagem {
+    margin-bottom: 16px;
+}
+
+.mensagem.sucesso {
+    color: var(--cor-sucesso);
+    font-weight: bold;
+}
+
+.mensagem.erro-geral {
+    color: var(--cor-erro);
+    font-weight: bold;
+}
+
+.botoes {
+    display: flex;
+    gap: 12px;
+}
+
+@media(max-width:600px){
+    .formulario {
+        padding: 32px 20px 56px 20px;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style/style.css">
+  <script src="./script/usuarios.js" defer></script>
+  <title>Usuários | Chamados de TI</title>
+</head>
+<body>
+  <header>
+    <a href="dashboard-admin.html" class="logo">Chamados de TI</a>
+    <nav aria-label="Navegação principal">
+      <a href="dashboard-admin.html">Visão geral</a>
+      <a href="login.html">Sair</a>
+    </nav>
+  </header>
+  <main>
+    <section class="painel">
+
+      <div class="painel-topo">
+        <div>
+          <h1>Usuários</h1>
+          <p class="subtitulo">Cadastre, edite e desative os usuários do sistema.</p>
+        </div>
+        <button type="button" class="btn" id="btnNovo">Cadastrar usuário</button>
+      </div>
+
+      <!-- Formulário de cadastro e edição (começa escondido) -->
+      <div class="form-usuario" id="areaForm" hidden>
+        <h2 id="tituloForm">Cadastrar usuário</h2>
+
+        <form id="formUsuario" novalidate>
+
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex.: Maria Oliveira">
+            <span class="erro" id="erro-nome"></span>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="nome@empresa.com">
+            <span class="erro" id="erro-email"></span>
+          </div>
+
+          <div class="campo">
+            <label for="perfil">Perfil</label>
+            <select id="perfil" name="perfil">
+              <option value="">Selecione o perfil</option>
+              <option value="funcionario">Funcionário</option>
+              <option value="tecnico">Técnico</option>
+              <option value="administrador">Administrador</option>
+            </select>
+            <span class="erro" id="erro-perfil"></span>
+          </div>
+
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" placeholder="Mínimo de 8 caracteres">
+            <p class="ajuda" id="ajudaSenha"></p>
+            <span class="erro" id="erro-senha"></span>
+          </div>
+
+          <div class="botoes">
+            <button type="submit" class="btn">Salvar</button>
+            <button type="button" class="btn btn-secundario" id="btnCancelar">Cancelar</button>
+          </div>
+
+        </form>
+      </div>
+
+      <p class="mensagem" id="mensagemLista" role="status"></p>
+
+      <div class="tabela-area">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Perfil</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaUsuarios"></tbody>
+        </table>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Projeto Integrador - ADS</p>
+  </footer>
+</body>
+</html>
