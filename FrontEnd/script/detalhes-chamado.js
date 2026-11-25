@@ -1,6 +1,7 @@
-
-const API_URL = "http://localhost:3000/api";
-
+const API_URL = window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3000/api"
+    : "https://sistema-chamados-backend-7bdc.onrender.com/api";
 const token = sessionStorage.getItem("token");
 const perfil = sessionStorage.getItem("perfil");
 const tecnicoLogado = sessionStorage.getItem("nome");

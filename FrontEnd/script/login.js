@@ -3,6 +3,10 @@ const form = document.getElementById("formLogin");
 const usuario = document.getElementById("usuario");
 const senha = document.getElementById("senha");
 const mensagem = document.getElementById("mensagem");
+const API_URL = window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3000/api"
+    : "https://sistema-chamados-backend-7bdc.onrender.com/api";
 
 function mostrarErro(campo, texto) {
     campo.classList.add("campo-invalido");
@@ -45,7 +49,7 @@ form.addEventListener("submit", async function (event) {
     botao.textContent = "Entrando...";
 
     try {
-        const resposta = await fetch("http://localhost:3000/api/login", {
+        const resposta = await fetch(`${API_URL}/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
