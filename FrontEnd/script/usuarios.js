@@ -41,7 +41,7 @@ async function requisicao(url, metodo = "GET", corpo = null) {
         configuracao.body = JSON.stringify(corpo);
     }
 
-    const resposta = await fetch(API + url, configuracao);
+    const resposta = await fetch(API_URL + url, configuracao);
     const dados = await resposta.json().catch(() => ({}));
 
     if (!resposta.ok) {

@@ -1,7 +1,8 @@
+require('dotenv').config({ path: '.env.cloud' });
+
 const readline = require('readline/promises');
 const bcrypt = require('bcryptjs');
 const conexao = require('./conexao');
-
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
