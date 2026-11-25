@@ -21,13 +21,13 @@ app.use(express.json());
 function formatarData(data) {
     if (!data) return null;
 
-    const dataFormatada = new Date(data);
+    const dataTexto = data instanceof Date
+        ? data.toISOString().slice(0, 19).replace('T', ' ')
+        : String(data);
 
-    const dia = String(dataFormatada.getDate()).padStart(2, '0');
-    const mes = String(dataFormatada.getMonth() + 1).padStart(2, '0');
-    const ano = dataFormatada.getFullYear();
-    const hora = String(dataFormatada.getHours()).padStart(2, '0');
-    const minuto = String(dataFormatada.getMinutes()).padStart(2, '0');
+    const [dataParte, horaParte] = dataTexto.split(' ');
+    const [ano, mes, dia] = dataParte.split('-');
+    const [hora, minuto] = horaParte.split(':');
 
     return `${dia}/${mes}/${ano} ${hora}:${minuto}`;
 }
@@ -336,6 +336,7 @@ app.get('/api/chamados', autenticar, async (req, res) => {
 });
 
 
+
 app.get('/api/chamados/:id', autenticar, async (req, res) => {
     try {
         const id = req.params.id;
@@ -374,6 +375,8 @@ app.get('/api/chamados/:id', autenticar, async (req, res) => {
 
         const chamado = chamados[0];
 
+        console.log('Data recebida do banco:', chamado.data);
+        console.log('Data formatada:', formatarData(chamado.data));
         if (
             req.usuario.perfil === 'funcionario' &&
             chamado.solicitante_id !== req.usuario.id
