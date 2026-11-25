@@ -1,26 +1,26 @@
-// BACK-END: SUBSTITUIR (apagar este array e buscar da API)
-// Rota sugerida: GET /api/chamados
-// A API devolve só os chamados do usuário logado, e não todos.
-// Formato de cada item: { id, titulo, categoria, prioridade, status }
-// status: "aberto", "analise", "atendimento" ou "encerrado"
-// Aqui categoria e prioridade estão com o texto da tela (ex.: "Média"). Se a API
-// devolver códigos (ex.: "media"), criar um objeto de tradução como o nomesStatus.
-// Trocar "const" por "let", porque o valor passa a ser definido quando a API responde.
-// Se a API falhar, escrever a mensagem de erro em "vazio" (ex.: "Não foi possível carregar os chamados.").
-const chamados = [
-  { id: 1, titulo: "Computador não liga", categoria: "Hardware", prioridade: "Alta", status: "atendimento" },
-  { id: 2, titulo: "Erro no sistema", categoria: "Software", prioridade: "Média", status: "aberto" },
-  { id: 3, titulo: "Sem internet na sala 3", categoria: "Rede", prioridade: "Alta", status: "aberto" },
-  { id: 4, titulo: "Impressora travada", categoria: "Hardware", prioridade: "Baixa", status: "encerrado" },
-  { id: 5, titulo: "Instalar programa de planilhas", categoria: "Software", prioridade: "Baixa", status: "encerrado" }
-];
-// BACK-END: FIM
+
+const API_URL = "http://localhost:3000/api";
+
+let chamados = [];
 
 const nomesStatus = {
-  aberto: "Aberto",
-  analise: "Em análise",
-  atendimento: "Em atendimento",
-  encerrado: "Encerrado"
+    aberto: "Aberto",
+    analise: "Em análise",
+    atendimento: "Em atendimento",
+    encerrado: "Encerrado"
+};
+
+const nomesCategoria = {
+    hardware: "Hardware",
+    software: "Software",
+    rede: "Rede",
+    outros: "Outros"
+};
+
+const nomesPrioridade = {
+    baixa: "Baixa",
+    media: "Média",
+    alta: "Alta"
 };
 
 const listaChamados = document.getElementById("listaChamados");
@@ -28,88 +28,141 @@ const vazio = document.getElementById("vazio");
 const filtros = document.querySelectorAll(".filtro");
 
 function contar(status) {
-  let total = 0;
-
-  for (let i = 0; i < chamados.length; i++) {
-    if (chamados[i].status === status) {
-      total++;
-    }
-  }
-
-  return total;
+    return chamados.filter(c => c.status === status).length;
 }
 
 function atualizarContadores() {
-  document.getElementById("num-todos").textContent = chamados.length;
-  document.getElementById("num-aberto").textContent = contar("aberto");
-  document.getElementById("num-analise").textContent = contar("analise");
-  document.getElementById("num-atendimento").textContent = contar("atendimento");
-  document.getElementById("num-encerrado").textContent = contar("encerrado");
+    document.getElementById("num-todos").textContent = chamados.length;
+    document.getElementById("num-aberto").textContent = contar("aberto");
+    document.getElementById("num-analise").textContent = contar("analise");
+    document.getElementById("num-atendimento").textContent = contar("atendimento");
+    document.getElementById("num-encerrado").textContent = contar("encerrado");
 }
 
 function criarCelula(texto) {
-  const td = document.createElement("td");
-  td.textContent = texto;
-  return td;
+    const td = document.createElement("td");
+    td.textContent = texto || "";
+    return td;
 }
 
 function mostrarChamados(filtro) {
-  listaChamados.innerHTML = "";
-  vazio.textContent = "";
+    listaChamados.innerHTML = "";
+    vazio.textContent = "";
 
-  let encontrados = 0;
+    let encontrados = 0;
 
-  for (let i = 0; i < chamados.length; i++) {
-    const c = chamados[i];
+    for (const c of chamados) {
+        if (filtro === "todos" || c.status === filtro) {
+            const tr = document.createElement("tr");
 
-    if (filtro === "todos" || c.status === filtro) {
-      const tr = document.createElement("tr");
+            // Título e número do chamado
+            const tdTitulo = document.createElement("td");
 
-      const tdTitulo = document.createElement("td");
-      const numero = document.createElement("span");
-      numero.className = "id-chamado";
-      numero.textContent = "#" + c.id;
+            const numero = document.createElement("span");
+            numero.className = "id-chamado";
+            numero.textContent = "#" + c.id + " ";
 
-      const link = document.createElement("a");
-      link.href = "detalhes-chamado.html?id=" + c.id;
-      link.textContent = c.titulo;
+            const link = document.createElement("a");
+            link.href = "detalhes-chamado.html?id=" + c.id;
+            link.textContent = c.titulo;
 
-      tdTitulo.appendChild(numero);
-      tdTitulo.appendChild(link);
+            tdTitulo.appendChild(numero);
+            tdTitulo.appendChild(link);
 
-      const tdStatus = document.createElement("td");
-      const etiqueta = document.createElement("span");
-      etiqueta.className = "badge badge-" + c.status;
-      etiqueta.textContent = nomesStatus[c.status];
-      tdStatus.appendChild(etiqueta);
+            // Status
+            const tdStatus = document.createElement("td");
 
-      tr.appendChild(tdTitulo);
-      tr.appendChild(criarCelula(c.categoria));
-      tr.appendChild(criarCelula(c.prioridade));
-      tr.appendChild(tdStatus);
+            const etiqueta = document.createElement("span");
+            etiqueta.className = "badge badge-" + c.status;
+            etiqueta.textContent = nomesStatus[c.status] || c.status;
 
-      listaChamados.appendChild(tr);
-      encontrados++;
+            tdStatus.appendChild(etiqueta);
+
+            // Ação
+            const tdAcao = document.createElement("td");
+
+            const botao = document.createElement("a");
+            botao.href = "detalhes-chamado.html?id=" + c.id;
+            botao.className = "btn btn-pequeno";
+            botao.textContent = "Ver detalhes";
+
+            tdAcao.appendChild(botao);
+
+            tr.appendChild(tdTitulo);
+            tr.appendChild(criarCelula(nomesCategoria[c.categoria] || c.categoria));
+            tr.appendChild(criarCelula(nomesPrioridade[c.prioridade] || c.prioridade));
+            tr.appendChild(tdStatus);
+            tr.appendChild(tdAcao);
+
+            listaChamados.appendChild(tr);
+
+            encontrados++;
+        }
     }
-  }
 
-  if (encontrados === 0) {
-    vazio.textContent = "Nenhum chamado nesta lista.";
-  }
+    if (encontrados === 0) {
+        vazio.textContent = "Nenhum chamado nesta lista.";
+    }
 }
 
-for (let i = 0; i < filtros.length; i++) {
-  filtros[i].addEventListener("click", function () {
-    for (let j = 0; j < filtros.length; j++) {
-      filtros[j].classList.remove("ativo");
+async function carregarChamados() {
+    const token = sessionStorage.getItem("token");
+    const perfil = sessionStorage.getItem("perfil");
+
+    if (!token || perfil !== "funcionario") {
+        alert("Sua sessão não está válida. Faça login novamente.");
+        window.location.href = "login.html";
+        return;
     }
 
-    filtros[i].classList.add("ativo");
-    mostrarChamados(filtros[i].dataset.filtro);
-  });
+    vazio.textContent = "Carregando chamados...";
+
+    try {
+        const resposta = await fetch(API_URL + "/chamados", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(
+                dados.mensagem || "Não foi possível carregar os chamados."
+            );
+        }
+
+        chamados = dados;
+
+        console.log("Chamados recebidos:", chamados);
+        console.log("Quantidade de chamados:", chamados.length);
+
+        atualizarContadores();
+
+        const filtroAtivo = document.querySelector(".filtro.ativo");
+
+        mostrarChamados(
+            filtroAtivo ? filtroAtivo.dataset.filtro : "todos"
+        );
+
+    } catch (erro) {
+        console.error("Erro ao carregar chamados:", erro);
+
+        listaChamados.innerHTML = "";
+        vazio.textContent = erro.message;
+    }
 }
 
-// BACK-END: ACRESCENTAR
-// Com a API, estas duas chamadas só podem rodar depois que a resposta chegar.
-atualizarContadores();
-mostrarChamados("todos");
+filtros.forEach(filtro => {
+    filtro.addEventListener("click", function () {
+
+        filtros.forEach(f => f.classList.remove("ativo"));
+
+        this.classList.add("ativo");
+
+        mostrarChamados(this.dataset.filtro);
+    });
+});
+
+carregarChamados();

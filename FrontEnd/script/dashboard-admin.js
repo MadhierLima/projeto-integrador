@@ -1,75 +1,102 @@
-// BACK-END: SUBSTITUIR (apagar este array e buscar da API)
-// Rota sugerida: GET /api/chamados (todos os chamados do sistema, só para o administrador)
-// Formato de cada item: { id, categoria, prioridade, status }
-// status: "aberto", "analise", "atendimento" ou "encerrado"
-// Aqui categoria e prioridade estão com o texto da tela (ex.: "Média"). Se a API
-// devolver códigos (ex.: "media"), as listas "categorias" e "prioridades" abaixo
-// precisam usar os mesmos códigos, senão a contagem dá 0. Criar um objeto de tradução
-// (como o nomesStatus de outras telas) para mostrar o texto.
-// Alternativa: a API mandar só os totais já calculados (ex.: GET /api/resumo).
-// Nesse caso, mostrarTotais() e mostrarLista() escrevem esses números direto.
-// Trocar "const" por "let", porque o valor passa a ser definido quando a API responde.
-const chamados = [
-    { id: 1, categoria: "Hardware", prioridade: "Alta", status: "atendimento" },
-    { id: 2, categoria: "Software", prioridade: "Média", status: "aberto" },
-    { id: 3, categoria: "Rede", prioridade: "Alta", status: "aberto" },
-    { id: 4, categoria: "Hardware", prioridade: "Baixa", status: "encerrado" },
-    { id: 5, categoria: "Software", prioridade: "Baixa", status: "encerrado" },
-    { id: 6, categoria: "Hardware", prioridade: "Média", status: "analise" },
-    { id: 7, categoria: "Rede", prioridade: "Média", status: "atendimento" },
-    { id: 8, categoria: "Outros", prioridade: "Baixa", status: "encerrado" }
-];
-// BACK-END: FIM
 
-// BACK-END: MANTER (conferir com o Back-end)
-// Estas listas precisam ter as mesmas categorias e prioridades do formulário de novo chamado.
-// Se o sistema ganhar uma categoria nova, ela precisa entrar aqui também.
-const categorias = ["Hardware", "Software", "Rede", "Outros"];
-const prioridades = ["Alta", "Média", "Baixa"];
-// BACK-END: FIM
+const API_URL = "http://localhost:3000/api";
+const token = sessionStorage.getItem("token");
 
-function contar(campo, valor) {
-    let total = 0;
+const categorias = ["hardware", "software", "rede", "outros"];
+const prioridades = ["alta", "media", "baixa"];
 
-    for (let i = 0; i < chamados.length; i++) {
-        if (chamados[i][campo] === valor) {
-            total++;
-        }
-    }
+const nomesCategoria = {
+    hardware: "Hardware",
+    software: "Software",
+    rede: "Rede",
+    outros: "Outros"
+};
 
-    return total;
+const nomesPrioridade = {
+    alta: "Alta",
+    media: "Média",
+    baixa: "Baixa"
+};
+
+function mostrarTotais(resumo) {
+    document.getElementById("tot-todos").textContent = resumo.total;
+    document.getElementById("tot-aberto").textContent = resumo.porStatus.aberto;
+    document.getElementById("tot-analise").textContent = resumo.porStatus.analise;
+    document.getElementById("tot-atendimento").textContent = resumo.porStatus.atendimento;
+    document.getElementById("tot-encerrado").textContent = resumo.porStatus.encerrado;
 }
 
-function mostrarTotais() {
-    document.getElementById("tot-todos").textContent = chamados.length;
-    document.getElementById("tot-aberto").textContent = contar("status", "aberto");
-    document.getElementById("tot-analise").textContent = contar("status", "analise");
-    document.getElementById("tot-atendimento").textContent = contar("status", "atendimento");
-    document.getElementById("tot-encerrado").textContent = contar("status", "encerrado");
-}
-
-function mostrarLista(idTabela, valores, campo) {
+function mostrarLista(idTabela, valores, dados, nomes) {
     const tabela = document.getElementById(idTabela);
     tabela.innerHTML = "";
 
-    for (let i = 0; i < valores.length; i++) {
+    valores.forEach(valor => {
         const tr = document.createElement("tr");
 
         const tdNome = document.createElement("td");
-        tdNome.textContent = valores[i];
+        tdNome.textContent = nomes[valor] || valor;
 
         const tdTotal = document.createElement("td");
         tdTotal.className = "col-numero";
-        tdTotal.textContent = contar(campo, valores[i]);
+        tdTotal.textContent = dados[valor] ?? 0;
 
         tr.appendChild(tdNome);
         tr.appendChild(tdTotal);
+
         tabela.appendChild(tr);
+    });
+}
+
+async function carregarResumo() {
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const resposta = await fetch(`${API_URL}/resumo`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            if (resposta.status === 401) {
+                sessionStorage.clear();
+                window.location.href = "login.html";
+                return;
+            }
+
+            throw new Error(dados.mensagem || "Não foi possível carregar o resumo.");
+        }
+
+        mostrarTotais(dados);
+
+        mostrarLista(
+            "listaCategorias",
+            categorias,
+            dados.porCategoria,
+            nomesCategoria
+        );
+
+        mostrarLista(
+            "listaPrioridades",
+            prioridades,
+            dados.porPrioridade,
+            nomesPrioridade
+        );
+
+    } catch (erro) {
+        console.error("Erro ao carregar resumo:", erro);
+
+        document.getElementById("tot-todos").textContent = "Erro";
+
+        document.getElementById("listaCategorias").innerHTML = "";
+        document.getElementById("listaPrioridades").innerHTML = "";
     }
 }
 
-// BACK-END: ACRESCENTAR
-// Com a API, estas três chamadas só podem rodar depois que a resposta chegar.
-mostrarTotais();
-mostrarLista("listaCategorias", categorias, "categoria");
-mostrarLista("listaPrioridades", prioridades, "prioridade");
+carregarResumo();

@@ -1,4 +1,3 @@
-sessionStorage.removeItem("perfil");
 
 const form = document.getElementById("formLogin");
 const usuario = document.getElementById("usuario");
@@ -15,76 +14,91 @@ function limparErro(campo) {
     document.getElementById("erro-" + campo.id).textContent = "";
 }
 
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
+
     let valido = true;
 
     limparErro(usuario);
     limparErro(senha);
+
     mensagem.textContent = "";
     mensagem.className = "mensagem";
 
-    if(usuario.value.trim() === "") {
+    if (usuario.value.trim() === "") {
         mostrarErro(usuario, "Digite seu e-mail ou usuário.");
         valido = false;
-    } 
-    
+    }
+
     if (senha.value === "") {
-        mostrarErro(senha, "Digite sua senha.")
+        mostrarErro(senha, "Digite sua senha.");
         valido = false;
     } else if (senha.value.length < 8) {
         mostrarErro(senha, "A senha deve conter pelo menos 8 caracteres.");
         valido = false;
     }
 
-    if(valido) {
-        // Back-End: trocar esta chamada pela resposta da api de login
-        const perfil = verificarLogin(usuario.value.trim(), senha.value);
+    if (!valido) return;
 
-        if(perfil === "") {
-            mensagem.textContent = "Usuário ou senha incorretos.";
-            mensagem.classList.add("erro-geral");
-        } else {
-            mensagem.textContent = `Login realizado como ${perfil}`;
-            mensagem.classList.add("sucesso");
+    const botao = form.querySelector('button[type="submit"]');
+    botao.disabled = true;
+    botao.textContent = "Entrando...";
+
+    try {
+        const resposta = await fetch("http://localhost:3000/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                login: usuario.value.trim(),
+                senha: senha.value
+            })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(dados.mensagem || "Não foi possível realizar o login.");
+        }
+  
+        sessionStorage.setItem("token", dados.token);
+        sessionStorage.setItem("perfil", dados.perfil);
+        sessionStorage.setItem("nome", dados.nome);
+
+        mensagem.textContent = `Bem-vindo(a), ${dados.nome}!`;
+        mensagem.classList.add("sucesso");
+
+        // Redireciona conforme o perfil recebido do backend
+        const paginas = {
+            funcionario: "dashboard-funcionario.html",
+            tecnico: "dashboard-tecnico.html",
+            administrador: "dashboard-admin.html"
+        };
+
+        const destino = paginas[dados.perfil];
+
+        if (!destino) {
+            throw new Error("Perfil de usuário desconhecido.");
         }
 
-        // Back-End: guardar aqui o que a API devolver (perfil e, se houver, token).
-        // Serve só para ajustar a tela. A proteção real das rotas é do Back-end.
-        sessionStorage.setItem("perfil", perfil);
-
-        setTimeout(function () {
-            if (perfil === "funcionario") {
-                window.location.href = "dashboard-funcionario.html";
-            } else if (perfil === "tecnico") {
-                window.location.href = "dashboard-tecnico.html";
-            } else if (perfil === "administrador") {
-                window.location.href = "dashboard-admin.html";
-            }
+        setTimeout(() => {
+            window.location.href = destino;
         }, 800);
+
+    } catch (erro) {
+    console.error("Erro ao realizar login:", erro);
+
+    if (erro.message === "Failed to fetch") {
+        mensagem.textContent = "Não foi possível conectar ao servidor. Tente novamente mais tarde.";
+    } else {
+        mensagem.textContent = erro.message || "Ocorreu um erro ao realizar o login.";
+    }
+
+    mensagem.classList.add("erro-geral");
+
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Entrar";
     }
 });
-
-// BACK-END: INÍCIO DA SIMULAÇÃO DE LOGIN
-// Apagar esta função e trocar pela API (rota sugerida: POST /api/login).
-// Enviar: { login, senha }
-// Receber: { perfil } com "funcionario", "tecnico" ou "administrador".
-// Se o login ou a senha estiverem errados, devolver erro.
-
-function verificarLogin(login, senhaDigitada) {
-    if(senhaDigitada !== "12345678") {
-        return "";
-    } 
-
-    if(login === "funcionario") {
-        return "funcionario";
-    } else if (login === "tecnico") {
-        return "tecnico";
-    } else if (login === "admin") {
-        return "administrador";
-    }
-
-    return "";
-}
-
-//Back-end: Fim da simulação.

@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente e informações privadas
+.env
+.env.*
+!.env.example
+
+# Backups
+backup/
+
+# Arquivos temporários
+*.log
