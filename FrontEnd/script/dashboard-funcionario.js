@@ -136,9 +136,6 @@ async function carregarChamados() {
 
         chamados = dados;
 
-        console.log("Chamados recebidos:", chamados);
-        console.log("Quantidade de chamados:", chamados.length);
-
         atualizarContadores();
 
         const filtroAtivo = document.querySelector(".filtro.ativo");
